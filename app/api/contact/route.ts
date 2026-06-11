@@ -6,7 +6,7 @@ export const dynamic = 'force-dynamic'
 
 export async function POST(request: NextRequest) {
   try {
-    const { name, email, message } = await request.json()
+    const { name, email, message, recaptchaToken } = await request.json()
 
     // Verify reCAPTCHA first
     const recaptchaResponse = await fetch('https://www.google.com/recaptcha/api/siteverify', {
@@ -38,7 +38,9 @@ export async function POST(request: NextRequest) {
         <p><strong>Message:</strong></p>
         <p>${message}</p>
       `
-    })
+    }
+
+    await sendEmail(msg)
 
     return NextResponse.json({ success: true })
   } catch (error) {
